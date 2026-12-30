@@ -6,8 +6,8 @@
 
 A desktop application that shows what an OpenSSH client configuration does: which settings each host
 gets and from which line, how ProxyJump connects the hosts, and what is wrong. It works on your
-computer only. It connects to no host, runs no command from the configuration, never opens a private
-key, and does not change your SSH files.
+computer only. It connects to no host, runs no command from the configuration, never reads the key data
+of a private key, and does not change your SSH files.
 
 ![Looking through a sample configuration: hosts, jump graph and findings](docs/media/demo.gif)
 
