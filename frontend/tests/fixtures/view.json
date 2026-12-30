@@ -1,0 +1,1759 @@
+{
+ "path": "/home/sam/.ssh/config",
+ "home": "/home/sam",
+ "sample": true,
+ "files": [
+  {
+   "path": "/home/sam/.ssh/config",
+   "lines": [
+    "# Orchard: a made-up company with a gateway, a few servers and some mistakes.",
+    "",
+    "Include conf.d/*.conf",
+    "",
+    "Host gateway",
+    "    HostName gateway.orchard.example",
+    "    User ops",
+    "    Port 2222",
+    "    IdentityFile ~/.ssh/gateway_ed25519",
+    "",
+    "Host shop",
+    "    HostName 192.0.2.20",
+    "    User deploy",
+    "    ProxyJump gateway",
+    "    IdentityFile ~/.ssh/shop_ed25519",
+    "",
+    "Host database",
+    "    HostName db.internal.orchard.example",
+    "    ProxyJump ops@gateway:2222,shop",
+    "    IdentityFile \"~/.ssh/old keys/database_rsa\"",
+    "",
+    "Host backup",
+    "    HostName backup.orchard.example",
+    "    ProxyCommand /usr/local/bin/tunnel --token example-only %h %p",
+    "    ServerAliveInterval 30",
+    "",
+    "# Two hosts that wait for each other.",
+    "Host blue",
+    "    HostName 198.51.100.11",
+    "    ProxyJump green",
+    "",
+    "Host green",
+    "    HostName 198.51.100.12",
+    "    ProxyJump blue",
+    "",
+    "Match host *.orchard.example exec \"test -f ~/.at-the-office\"",
+    "    ProxyJump none",
+    "",
+    "Host *.lab.orchard.example",
+    "    User student",
+    "    ProxyJump gateway",
+    "",
+    "Host *",
+    "    User sam",
+    "    ServerAliveInterval 60",
+    "    AddKeysToAgent yes",
+    "",
+    "# Too late: \"Host *\" above has already set the user.",
+    "Host wiki",
+    "    HostName wiki.orchard.example",
+    "    User editor"
+   ]
+  },
+  {
+   "path": "/home/sam/.ssh/conf.d/10-print.conf",
+   "includedFrom": {
+    "file": 0,
+    "line": 3
+   },
+   "lines": [
+    "# Printers and other small things.",
+    "Host printer",
+    "    HostName 203.0.113.9",
+    "    User print",
+    "    Port 22",
+    "    Port 2022",
+    "",
+    "# This leads back to the main file.",
+    "Include ~/.ssh/config"
+   ]
+  },
+  {
+   "path": "/home/sam/.ssh/conf.d/20-remote.conf",
+   "includedFrom": {
+    "file": 0,
+    "line": 3
+   },
+   "lines": [
+    "Host relay",
+    "    HostName relay.orchard.example",
+    "    User ops",
+    "    ProxyJump gateway",
+    "",
+    "Host field-station",
+    "    HostName 203.0.113.70",
+    "    ProxyJump relay",
+    "    IdentityFile ~/.ssh/field_ed25519"
+   ]
+  }
+ ],
+ "hosts": [
+  {
+   "name": "printer",
+   "hostName": "203.0.113.9",
+   "user": "print",
+   "port": "22",
+   "settings": [
+    {
+     "keyword": "hostname",
+     "name": "HostName",
+     "values": [
+      {
+       "value": "203.0.113.9",
+       "pos": {
+        "file": 1,
+        "line": 3
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "user",
+     "name": "User",
+     "values": [
+      {
+       "value": "print",
+       "pos": {
+        "file": 1,
+        "line": 4
+       }
+      }
+     ],
+     "ignored": [
+      {
+       "value": "sam",
+       "pos": {
+        "file": 0,
+        "line": 44
+       }
+      }
+     ],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "port",
+     "name": "Port",
+     "values": [
+      {
+       "value": "22",
+       "pos": {
+        "file": 1,
+        "line": 5
+       }
+      }
+     ],
+     "ignored": [
+      {
+       "value": "2022",
+       "pos": {
+        "file": 1,
+        "line": 6
+       }
+      }
+     ],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "serveraliveinterval",
+     "name": "ServerAliveInterval",
+     "values": [
+      {
+       "value": "60",
+       "pos": {
+        "file": 0,
+        "line": 45
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    },
+    {
+     "keyword": "addkeystoagent",
+     "name": "AddKeysToAgent",
+     "values": [
+      {
+       "value": "yes",
+       "pos": {
+        "file": 0,
+        "line": 46
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    }
+   ],
+   "identity": [],
+   "sections": [
+    {
+     "file": 1,
+     "line": 2
+    },
+    {
+     "file": 0,
+     "line": 43
+    }
+   ],
+   "unevaluated": [],
+   "route": {
+    "hops": [],
+    "problem": "",
+    "loopNames": []
+   }
+  },
+  {
+   "name": "relay",
+   "hostName": "relay.orchard.example",
+   "user": "ops",
+   "port": "22",
+   "settings": [
+    {
+     "keyword": "hostname",
+     "name": "HostName",
+     "values": [
+      {
+       "value": "relay.orchard.example",
+       "pos": {
+        "file": 2,
+        "line": 2
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "user",
+     "name": "User",
+     "values": [
+      {
+       "value": "ops",
+       "pos": {
+        "file": 2,
+        "line": 3
+       }
+      }
+     ],
+     "ignored": [
+      {
+       "value": "sam",
+       "pos": {
+        "file": 0,
+        "line": 44
+       }
+      }
+     ],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "proxyjump",
+     "name": "ProxyJump",
+     "values": [
+      {
+       "value": "gateway",
+       "pos": {
+        "file": 2,
+        "line": 4
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "serveraliveinterval",
+     "name": "ServerAliveInterval",
+     "values": [
+      {
+       "value": "60",
+       "pos": {
+        "file": 0,
+        "line": 45
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    },
+    {
+     "keyword": "addkeystoagent",
+     "name": "AddKeysToAgent",
+     "values": [
+      {
+       "value": "yes",
+       "pos": {
+        "file": 0,
+        "line": 46
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    }
+   ],
+   "identity": [],
+   "sections": [
+    {
+     "file": 2,
+     "line": 1
+    },
+    {
+     "file": 0,
+     "line": 43
+    }
+   ],
+   "unevaluated": [
+    {
+     "file": 0,
+     "line": 36
+    }
+   ],
+   "route": {
+    "hops": [
+     {
+      "name": "gateway",
+      "user": "",
+      "port": ""
+     }
+    ],
+    "problem": "",
+    "loopNames": []
+   }
+  },
+  {
+   "name": "field-station",
+   "hostName": "203.0.113.70",
+   "user": "sam",
+   "port": "22",
+   "settings": [
+    {
+     "keyword": "hostname",
+     "name": "HostName",
+     "values": [
+      {
+       "value": "203.0.113.70",
+       "pos": {
+        "file": 2,
+        "line": 7
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "proxyjump",
+     "name": "ProxyJump",
+     "values": [
+      {
+       "value": "relay",
+       "pos": {
+        "file": 2,
+        "line": 8
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "identityfile",
+     "name": "IdentityFile",
+     "values": [
+      {
+       "value": "~/.ssh/field_ed25519",
+       "pos": {
+        "file": 2,
+        "line": 9
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "user",
+     "name": "User",
+     "values": [
+      {
+       "value": "sam",
+       "pos": {
+        "file": 0,
+        "line": 44
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "serveraliveinterval",
+     "name": "ServerAliveInterval",
+     "values": [
+      {
+       "value": "60",
+       "pos": {
+        "file": 0,
+        "line": 45
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    },
+    {
+     "keyword": "addkeystoagent",
+     "name": "AddKeysToAgent",
+     "values": [
+      {
+       "value": "yes",
+       "pos": {
+        "file": 0,
+        "line": 46
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    }
+   ],
+   "identity": [
+    {
+     "value": "~/.ssh/field_ed25519",
+     "path": "/home/sam/.ssh/field_ed25519",
+     "status": "missing",
+     "note": "the file does not exist",
+     "pos": {
+      "file": 2,
+      "line": 9
+     }
+    }
+   ],
+   "sections": [
+    {
+     "file": 2,
+     "line": 6
+    },
+    {
+     "file": 0,
+     "line": 43
+    }
+   ],
+   "unevaluated": [],
+   "route": {
+    "hops": [
+     {
+      "name": "gateway",
+      "user": "",
+      "port": ""
+     },
+     {
+      "name": "relay",
+      "user": "",
+      "port": ""
+     }
+    ],
+    "problem": "",
+    "loopNames": []
+   }
+  },
+  {
+   "name": "gateway",
+   "hostName": "gateway.orchard.example",
+   "user": "ops",
+   "port": "2222",
+   "settings": [
+    {
+     "keyword": "hostname",
+     "name": "HostName",
+     "values": [
+      {
+       "value": "gateway.orchard.example",
+       "pos": {
+        "file": 0,
+        "line": 6
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "user",
+     "name": "User",
+     "values": [
+      {
+       "value": "ops",
+       "pos": {
+        "file": 0,
+        "line": 7
+       }
+      }
+     ],
+     "ignored": [
+      {
+       "value": "sam",
+       "pos": {
+        "file": 0,
+        "line": 44
+       }
+      }
+     ],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "port",
+     "name": "Port",
+     "values": [
+      {
+       "value": "2222",
+       "pos": {
+        "file": 0,
+        "line": 8
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "identityfile",
+     "name": "IdentityFile",
+     "values": [
+      {
+       "value": "~/.ssh/gateway_ed25519",
+       "pos": {
+        "file": 0,
+        "line": 9
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "proxyjump",
+     "name": "ProxyJump",
+     "values": [],
+     "ignored": [],
+     "possible": [
+      {
+       "value": "none",
+       "pos": {
+        "file": 0,
+        "line": 37
+       }
+      }
+     ],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "serveraliveinterval",
+     "name": "ServerAliveInterval",
+     "values": [
+      {
+       "value": "60",
+       "pos": {
+        "file": 0,
+        "line": 45
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    },
+    {
+     "keyword": "addkeystoagent",
+     "name": "AddKeysToAgent",
+     "values": [
+      {
+       "value": "yes",
+       "pos": {
+        "file": 0,
+        "line": 46
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    }
+   ],
+   "identity": [
+    {
+     "value": "~/.ssh/gateway_ed25519",
+     "path": "/home/sam/.ssh/gateway_ed25519",
+     "status": "present",
+     "note": "the file exists; its contents were not read",
+     "pos": {
+      "file": 0,
+      "line": 9
+     }
+    }
+   ],
+   "sections": [
+    {
+     "file": 0,
+     "line": 5
+    },
+    {
+     "file": 0,
+     "line": 43
+    }
+   ],
+   "unevaluated": [
+    {
+     "file": 0,
+     "line": 36
+    }
+   ],
+   "route": {
+    "hops": [],
+    "problem": "",
+    "loopNames": []
+   }
+  },
+  {
+   "name": "shop",
+   "hostName": "192.0.2.20",
+   "user": "deploy",
+   "port": "22",
+   "settings": [
+    {
+     "keyword": "hostname",
+     "name": "HostName",
+     "values": [
+      {
+       "value": "192.0.2.20",
+       "pos": {
+        "file": 0,
+        "line": 12
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "user",
+     "name": "User",
+     "values": [
+      {
+       "value": "deploy",
+       "pos": {
+        "file": 0,
+        "line": 13
+       }
+      }
+     ],
+     "ignored": [
+      {
+       "value": "sam",
+       "pos": {
+        "file": 0,
+        "line": 44
+       }
+      }
+     ],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "proxyjump",
+     "name": "ProxyJump",
+     "values": [
+      {
+       "value": "gateway",
+       "pos": {
+        "file": 0,
+        "line": 14
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "identityfile",
+     "name": "IdentityFile",
+     "values": [
+      {
+       "value": "~/.ssh/shop_ed25519",
+       "pos": {
+        "file": 0,
+        "line": 15
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "serveraliveinterval",
+     "name": "ServerAliveInterval",
+     "values": [
+      {
+       "value": "60",
+       "pos": {
+        "file": 0,
+        "line": 45
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    },
+    {
+     "keyword": "addkeystoagent",
+     "name": "AddKeysToAgent",
+     "values": [
+      {
+       "value": "yes",
+       "pos": {
+        "file": 0,
+        "line": 46
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    }
+   ],
+   "identity": [
+    {
+     "value": "~/.ssh/shop_ed25519",
+     "path": "/home/sam/.ssh/shop_ed25519",
+     "status": "too-open",
+     "note": "other users have access to the file, so OpenSSH does not use the key",
+     "pos": {
+      "file": 0,
+      "line": 15
+     }
+    }
+   ],
+   "sections": [
+    {
+     "file": 0,
+     "line": 11
+    },
+    {
+     "file": 0,
+     "line": 43
+    }
+   ],
+   "unevaluated": [],
+   "route": {
+    "hops": [
+     {
+      "name": "gateway",
+      "user": "",
+      "port": ""
+     }
+    ],
+    "problem": "",
+    "loopNames": []
+   }
+  },
+  {
+   "name": "database",
+   "hostName": "db.internal.orchard.example",
+   "user": "sam",
+   "port": "22",
+   "settings": [
+    {
+     "keyword": "hostname",
+     "name": "HostName",
+     "values": [
+      {
+       "value": "db.internal.orchard.example",
+       "pos": {
+        "file": 0,
+        "line": 18
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "proxyjump",
+     "name": "ProxyJump",
+     "values": [
+      {
+       "value": "ops@gateway:2222,shop",
+       "pos": {
+        "file": 0,
+        "line": 19
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "identityfile",
+     "name": "IdentityFile",
+     "values": [
+      {
+       "value": "~/.ssh/old keys/database_rsa",
+       "pos": {
+        "file": 0,
+        "line": 20
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "user",
+     "name": "User",
+     "values": [
+      {
+       "value": "sam",
+       "pos": {
+        "file": 0,
+        "line": 44
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "serveraliveinterval",
+     "name": "ServerAliveInterval",
+     "values": [
+      {
+       "value": "60",
+       "pos": {
+        "file": 0,
+        "line": 45
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    },
+    {
+     "keyword": "addkeystoagent",
+     "name": "AddKeysToAgent",
+     "values": [
+      {
+       "value": "yes",
+       "pos": {
+        "file": 0,
+        "line": 46
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    }
+   ],
+   "identity": [
+    {
+     "value": "~/.ssh/old keys/database_rsa",
+     "path": "/home/sam/.ssh/old keys/database_rsa",
+     "status": "missing",
+     "note": "the file does not exist",
+     "pos": {
+      "file": 0,
+      "line": 20
+     }
+    }
+   ],
+   "sections": [
+    {
+     "file": 0,
+     "line": 17
+    },
+    {
+     "file": 0,
+     "line": 43
+    }
+   ],
+   "unevaluated": [
+    {
+     "file": 0,
+     "line": 36
+    }
+   ],
+   "route": {
+    "hops": [
+     {
+      "name": "gateway",
+      "user": "ops",
+      "port": "2222"
+     },
+     {
+      "name": "shop",
+      "user": "",
+      "port": ""
+     }
+    ],
+    "problem": "",
+    "loopNames": []
+   }
+  },
+  {
+   "name": "backup",
+   "hostName": "backup.orchard.example",
+   "user": "sam",
+   "port": "22",
+   "settings": [
+    {
+     "keyword": "hostname",
+     "name": "HostName",
+     "values": [
+      {
+       "value": "backup.orchard.example",
+       "pos": {
+        "file": 0,
+        "line": 23
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "proxycommand",
+     "name": "ProxyCommand",
+     "values": [
+      {
+       "value": "/usr/local/bin/tunnel --token example-only %h %p",
+       "pos": {
+        "file": 0,
+        "line": 24
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "serveraliveinterval",
+     "name": "ServerAliveInterval",
+     "values": [
+      {
+       "value": "30",
+       "pos": {
+        "file": 0,
+        "line": 25
+       }
+      }
+     ],
+     "ignored": [
+      {
+       "value": "60",
+       "pos": {
+        "file": 0,
+        "line": 45
+       }
+      }
+     ],
+     "possible": [],
+     "status": "shown"
+    },
+    {
+     "keyword": "user",
+     "name": "User",
+     "values": [
+      {
+       "value": "sam",
+       "pos": {
+        "file": 0,
+        "line": 44
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "addkeystoagent",
+     "name": "AddKeysToAgent",
+     "values": [
+      {
+       "value": "yes",
+       "pos": {
+        "file": 0,
+        "line": 46
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    }
+   ],
+   "identity": [],
+   "sections": [
+    {
+     "file": 0,
+     "line": 22
+    },
+    {
+     "file": 0,
+     "line": 43
+    }
+   ],
+   "unevaluated": [
+    {
+     "file": 0,
+     "line": 36
+    }
+   ],
+   "route": {
+    "hops": [],
+    "problem": "",
+    "loopNames": []
+   }
+  },
+  {
+   "name": "blue",
+   "hostName": "198.51.100.11",
+   "user": "sam",
+   "port": "22",
+   "settings": [
+    {
+     "keyword": "hostname",
+     "name": "HostName",
+     "values": [
+      {
+       "value": "198.51.100.11",
+       "pos": {
+        "file": 0,
+        "line": 29
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "proxyjump",
+     "name": "ProxyJump",
+     "values": [
+      {
+       "value": "green",
+       "pos": {
+        "file": 0,
+        "line": 30
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "user",
+     "name": "User",
+     "values": [
+      {
+       "value": "sam",
+       "pos": {
+        "file": 0,
+        "line": 44
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "serveraliveinterval",
+     "name": "ServerAliveInterval",
+     "values": [
+      {
+       "value": "60",
+       "pos": {
+        "file": 0,
+        "line": 45
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    },
+    {
+     "keyword": "addkeystoagent",
+     "name": "AddKeysToAgent",
+     "values": [
+      {
+       "value": "yes",
+       "pos": {
+        "file": 0,
+        "line": 46
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    }
+   ],
+   "identity": [],
+   "sections": [
+    {
+     "file": 0,
+     "line": 28
+    },
+    {
+     "file": 0,
+     "line": 43
+    }
+   ],
+   "unevaluated": [],
+   "route": {
+    "hops": [
+     {
+      "name": "blue",
+      "user": "",
+      "port": ""
+     },
+     {
+      "name": "green",
+      "user": "",
+      "port": ""
+     }
+    ],
+    "problem": "loop",
+    "loopNames": [
+     "blue",
+     "green",
+     "blue"
+    ]
+   }
+  },
+  {
+   "name": "green",
+   "hostName": "198.51.100.12",
+   "user": "sam",
+   "port": "22",
+   "settings": [
+    {
+     "keyword": "hostname",
+     "name": "HostName",
+     "values": [
+      {
+       "value": "198.51.100.12",
+       "pos": {
+        "file": 0,
+        "line": 33
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "proxyjump",
+     "name": "ProxyJump",
+     "values": [
+      {
+       "value": "blue",
+       "pos": {
+        "file": 0,
+        "line": 34
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "user",
+     "name": "User",
+     "values": [
+      {
+       "value": "sam",
+       "pos": {
+        "file": 0,
+        "line": 44
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "serveraliveinterval",
+     "name": "ServerAliveInterval",
+     "values": [
+      {
+       "value": "60",
+       "pos": {
+        "file": 0,
+        "line": 45
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    },
+    {
+     "keyword": "addkeystoagent",
+     "name": "AddKeysToAgent",
+     "values": [
+      {
+       "value": "yes",
+       "pos": {
+        "file": 0,
+        "line": 46
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    }
+   ],
+   "identity": [],
+   "sections": [
+    {
+     "file": 0,
+     "line": 32
+    },
+    {
+     "file": 0,
+     "line": 43
+    }
+   ],
+   "unevaluated": [],
+   "route": {
+    "hops": [
+     {
+      "name": "green",
+      "user": "",
+      "port": ""
+     },
+     {
+      "name": "blue",
+      "user": "",
+      "port": ""
+     }
+    ],
+    "problem": "loop",
+    "loopNames": [
+     "green",
+     "blue",
+     "green"
+    ]
+   }
+  },
+  {
+   "name": "wiki",
+   "hostName": "wiki.orchard.example",
+   "user": "sam",
+   "port": "22",
+   "settings": [
+    {
+     "keyword": "user",
+     "name": "User",
+     "values": [
+      {
+       "value": "sam",
+       "pos": {
+        "file": 0,
+        "line": 44
+       }
+      }
+     ],
+     "ignored": [
+      {
+       "value": "editor",
+       "pos": {
+        "file": 0,
+        "line": 51
+       }
+      }
+     ],
+     "possible": [],
+     "status": "evaluated"
+    },
+    {
+     "keyword": "serveraliveinterval",
+     "name": "ServerAliveInterval",
+     "values": [
+      {
+       "value": "60",
+       "pos": {
+        "file": 0,
+        "line": 45
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    },
+    {
+     "keyword": "addkeystoagent",
+     "name": "AddKeysToAgent",
+     "values": [
+      {
+       "value": "yes",
+       "pos": {
+        "file": 0,
+        "line": 46
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "shown"
+    },
+    {
+     "keyword": "hostname",
+     "name": "HostName",
+     "values": [
+      {
+       "value": "wiki.orchard.example",
+       "pos": {
+        "file": 0,
+        "line": 50
+       }
+      }
+     ],
+     "ignored": [],
+     "possible": [],
+     "status": "evaluated"
+    }
+   ],
+   "identity": [],
+   "sections": [
+    {
+     "file": 0,
+     "line": 43
+    },
+    {
+     "file": 0,
+     "line": 49
+    }
+   ],
+   "unevaluated": [],
+   "route": {
+    "hops": [],
+    "problem": "",
+    "loopNames": []
+   }
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "name": "*.lab.orchard.example",
+    "kind": "pattern",
+    "hostName": "",
+    "pos": {
+     "file": 0,
+     "line": 39
+    }
+   },
+   {
+    "name": "blue",
+    "kind": "host",
+    "hostName": "198.51.100.11",
+    "pos": {
+     "file": 0,
+     "line": 28
+    }
+   },
+   {
+    "name": "database",
+    "kind": "host",
+    "hostName": "db.internal.orchard.example",
+    "pos": {
+     "file": 0,
+     "line": 17
+    }
+   },
+   {
+    "name": "field-station",
+    "kind": "host",
+    "hostName": "203.0.113.70",
+    "pos": {
+     "file": 2,
+     "line": 6
+    }
+   },
+   {
+    "name": "gateway",
+    "kind": "host",
+    "hostName": "gateway.orchard.example",
+    "pos": {
+     "file": 0,
+     "line": 5
+    }
+   },
+   {
+    "name": "green",
+    "kind": "host",
+    "hostName": "198.51.100.12",
+    "pos": {
+     "file": 0,
+     "line": 32
+    }
+   },
+   {
+    "name": "relay",
+    "kind": "host",
+    "hostName": "relay.orchard.example",
+    "pos": {
+     "file": 2,
+     "line": 1
+    }
+   },
+   {
+    "name": "shop",
+    "kind": "host",
+    "hostName": "192.0.2.20",
+    "pos": {
+     "file": 0,
+     "line": 11
+    }
+   }
+  ],
+  "edges": [
+   {
+    "from": "blue",
+    "to": "green",
+    "loop": true,
+    "pos": {
+     "file": 0,
+     "line": 34
+    }
+   },
+   {
+    "from": "gateway",
+    "to": "*.lab.orchard.example",
+    "loop": false,
+    "pos": {
+     "file": 0,
+     "line": 41
+    }
+   },
+   {
+    "from": "gateway",
+    "to": "relay",
+    "loop": false,
+    "pos": {
+     "file": 2,
+     "line": 4
+    }
+   },
+   {
+    "from": "gateway",
+    "to": "shop",
+    "loop": false,
+    "pos": {
+     "file": 0,
+     "line": 14
+    }
+   },
+   {
+    "from": "green",
+    "to": "blue",
+    "loop": true,
+    "pos": {
+     "file": 0,
+     "line": 30
+    }
+   },
+   {
+    "from": "relay",
+    "to": "field-station",
+    "loop": false,
+    "pos": {
+     "file": 2,
+     "line": 8
+    }
+   },
+   {
+    "from": "shop",
+    "to": "database",
+    "loop": false,
+    "pos": {
+     "file": 0,
+     "line": 19
+    }
+   }
+  ],
+  "truncated": false
+ },
+ "findings": [
+  {
+   "code": "identity-permissions",
+   "severity": "error",
+   "pos": {
+    "file": 0,
+    "line": 15
+   },
+   "parts": [
+    {
+     "kind": "text",
+     "text": "IdentityFile “"
+    },
+    {
+     "kind": "path",
+     "text": "/home/sam/.ssh/shop_ed25519"
+    },
+    {
+     "kind": "text",
+     "text": "”: other users have access to the file, so OpenSSH does not use the key."
+    }
+   ],
+   "message": "IdentityFile “/home/sam/.ssh/shop_ed25519”: other users have access to the file, so OpenSSH does not use the key."
+  },
+  {
+   "code": "proxyjump-loop",
+   "severity": "error",
+   "pos": {
+    "file": 0,
+    "line": 30
+   },
+   "parts": [
+    {
+     "kind": "text",
+     "text": "ProxyJump loop: "
+    },
+    {
+     "kind": "alias",
+     "text": "blue"
+    },
+    {
+     "kind": "text",
+     "text": " → "
+    },
+    {
+     "kind": "alias",
+     "text": "green"
+    },
+    {
+     "kind": "text",
+     "text": " → "
+    },
+    {
+     "kind": "alias",
+     "text": "blue"
+    },
+    {
+     "kind": "text",
+     "text": ". ssh cannot connect to these hosts."
+    }
+   ],
+   "message": "ProxyJump loop: blue → green → blue. ssh cannot connect to these hosts."
+  },
+  {
+   "code": "include-recursive",
+   "severity": "error",
+   "pos": {
+    "file": 1,
+    "line": 9
+   },
+   "parts": [
+    {
+     "kind": "text",
+     "text": "“"
+    },
+    {
+     "kind": "path",
+     "text": "/home/sam/.ssh/config"
+    },
+    {
+     "kind": "text",
+     "text": "” is already being read, so this Include is recursive. It was skipped. OpenSSH stops with an error after 16 levels."
+    }
+   ],
+   "message": "“/home/sam/.ssh/config” is already being read, so this Include is recursive. It was skipped. OpenSSH stops with an error after 16 levels."
+  },
+  {
+   "code": "identity-missing",
+   "severity": "warning",
+   "pos": {
+    "file": 0,
+    "line": 20
+   },
+   "parts": [
+    {
+     "kind": "text",
+     "text": "IdentityFile “"
+    },
+    {
+     "kind": "path",
+     "text": "/home/sam/.ssh/old keys/database_rsa"
+    },
+    {
+     "kind": "text",
+     "text": "”: the file does not exist."
+    }
+   ],
+   "message": "IdentityFile “/home/sam/.ssh/old keys/database_rsa”: the file does not exist."
+  },
+  {
+   "code": "shadowed-setting",
+   "severity": "warning",
+   "pos": {
+    "file": 0,
+    "line": 51
+   },
+   "parts": [
+    {
+     "kind": "text",
+     "text": "User for “"
+    },
+    {
+     "kind": "alias",
+     "text": "wiki"
+    },
+    {
+     "kind": "text",
+     "text": "” has no effect: a more general section sets it earlier, on "
+    },
+    {
+     "kind": "text",
+     "text": "line 44"
+    },
+    {
+     "kind": "text",
+     "text": ". Move general sections to the end."
+    }
+   ],
+   "message": "User for “wiki” has no effect: a more general section sets it earlier, on line 44. Move general sections to the end."
+  },
+  {
+   "code": "duplicate-setting",
+   "severity": "warning",
+   "pos": {
+    "file": 1,
+    "line": 6
+   },
+   "parts": [
+    {
+     "kind": "text",
+     "text": "Port is set twice in this section with different values. The first one is used, on "
+    },
+    {
+     "kind": "text",
+     "text": "line 5"
+    },
+    {
+     "kind": "text",
+     "text": "."
+    }
+   ],
+   "message": "Port is set twice in this section with different values. The first one is used, on line 5."
+  },
+  {
+   "code": "identity-missing",
+   "severity": "warning",
+   "pos": {
+    "file": 2,
+    "line": 9
+   },
+   "parts": [
+    {
+     "kind": "text",
+     "text": "IdentityFile “"
+    },
+    {
+     "kind": "path",
+     "text": "/home/sam/.ssh/field_ed25519"
+    },
+    {
+     "kind": "text",
+     "text": "”: the file does not exist."
+    }
+   ],
+   "message": "IdentityFile “/home/sam/.ssh/field_ed25519”: the file does not exist."
+  },
+  {
+   "code": "command-not-run",
+   "severity": "notice",
+   "pos": {
+    "file": 0,
+    "line": 24
+   },
+   "parts": [
+    {
+     "kind": "text",
+     "text": "ProxyCommand was not run. The way it connects is not part of the jump graph."
+    }
+   ],
+   "message": "ProxyCommand was not run. The way it connects is not part of the jump graph."
+  },
+  {
+   "code": "match-unevaluated",
+   "severity": "notice",
+   "pos": {
+    "file": 0,
+    "line": 36
+   },
+   "parts": [
+    {
+     "kind": "text",
+     "text": "This Match line uses exec, which this application does not evaluate. Settings in the section are listed as possible, not as effective. The exec command was not run."
+    }
+   ],
+   "message": "This Match line uses exec, which this application does not evaluate. Settings in the section are listed as possible, not as effective. The exec command was not run."
+  }
+ ],
+ "incomplete": false
+}
