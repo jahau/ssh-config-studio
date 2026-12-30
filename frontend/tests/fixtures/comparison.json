@@ -1,0 +1,571 @@
+{
+ "before": "Sample, earlier version",
+ "after": "Sample",
+ "diff": {
+  "hosts": [
+   {
+    "name": "backup",
+    "kind": "added",
+    "changes": [
+     {
+      "name": "addkeystoagent",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "yes"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "hostname",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "backup.orchard.example"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "proxycommand",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "/usr/local/bin/tunnel --token example-only %h %p"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "serveraliveinterval",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "30"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "user",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "sam"
+      ],
+      "uncertain": false
+     }
+    ]
+   },
+   {
+    "name": "blue",
+    "kind": "added",
+    "changes": [
+     {
+      "name": "addkeystoagent",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "yes"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "hostname",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "198.51.100.11"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "proxyjump",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "green"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "serveraliveinterval",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "60"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "user",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "sam"
+      ],
+      "uncertain": false
+     }
+    ]
+   },
+   {
+    "name": "database",
+    "kind": "changed",
+    "changes": [
+     {
+      "name": "addkeystoagent",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "yes"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "identityfile",
+      "kind": "changed",
+      "before": [
+       "~/.ssh/shop_ed25519"
+      ],
+      "after": [
+       "~/.ssh/old keys/database_rsa"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "proxyjump",
+      "kind": "changed",
+      "before": [
+       "gateway"
+      ],
+      "after": [
+       "ops@gateway:2222,shop"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "serveraliveinterval",
+      "kind": "changed",
+      "before": [
+       "120"
+      ],
+      "after": [
+       "60"
+      ],
+      "uncertain": false
+     }
+    ]
+   },
+   {
+    "name": "field-station",
+    "kind": "added",
+    "changes": [
+     {
+      "name": "addkeystoagent",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "yes"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "hostname",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "203.0.113.70"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "identityfile",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "~/.ssh/field_ed25519"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "proxyjump",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "relay"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "serveraliveinterval",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "60"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "user",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "sam"
+      ],
+      "uncertain": false
+     }
+    ]
+   },
+   {
+    "name": "gateway",
+    "kind": "changed",
+    "changes": [
+     {
+      "name": "addkeystoagent",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "yes"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "port",
+      "kind": "changed",
+      "before": [
+       "22"
+      ],
+      "after": [
+       "2222"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "proxyjump",
+      "kind": "added",
+      "before": [],
+      "after": [],
+      "uncertain": true
+     },
+     {
+      "name": "serveraliveinterval",
+      "kind": "changed",
+      "before": [
+       "120"
+      ],
+      "after": [
+       "60"
+      ],
+      "uncertain": false
+     }
+    ]
+   },
+   {
+    "name": "green",
+    "kind": "added",
+    "changes": [
+     {
+      "name": "addkeystoagent",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "yes"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "hostname",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "198.51.100.12"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "proxyjump",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "blue"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "serveraliveinterval",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "60"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "user",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "sam"
+      ],
+      "uncertain": false
+     }
+    ]
+   },
+   {
+    "name": "legacy",
+    "kind": "removed",
+    "changes": [
+     {
+      "name": "hostname",
+      "kind": "removed",
+      "before": [
+       "legacy.orchard.example"
+      ],
+      "after": [],
+      "uncertain": false
+     },
+     {
+      "name": "serveraliveinterval",
+      "kind": "removed",
+      "before": [
+       "120"
+      ],
+      "after": [],
+      "uncertain": false
+     },
+     {
+      "name": "user",
+      "kind": "removed",
+      "before": [
+       "root"
+      ],
+      "after": [],
+      "uncertain": false
+     }
+    ]
+   },
+   {
+    "name": "printer",
+    "kind": "added",
+    "changes": [
+     {
+      "name": "addkeystoagent",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "yes"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "hostname",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "203.0.113.9"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "port",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "22"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "serveraliveinterval",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "60"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "user",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "print"
+      ],
+      "uncertain": false
+     }
+    ]
+   },
+   {
+    "name": "relay",
+    "kind": "changed",
+    "changes": [
+     {
+      "name": "addkeystoagent",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "yes"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "serveraliveinterval",
+      "kind": "changed",
+      "before": [
+       "120"
+      ],
+      "after": [
+       "60"
+      ],
+      "uncertain": false
+     }
+    ]
+   },
+   {
+    "name": "shop",
+    "kind": "changed",
+    "changes": [
+     {
+      "name": "addkeystoagent",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "yes"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "hostname",
+      "kind": "changed",
+      "before": [
+       "192.0.2.10"
+      ],
+      "after": [
+       "192.0.2.20"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "serveraliveinterval",
+      "kind": "changed",
+      "before": [
+       "120"
+      ],
+      "after": [
+       "60"
+      ],
+      "uncertain": false
+     }
+    ]
+   },
+   {
+    "name": "wiki",
+    "kind": "added",
+    "changes": [
+     {
+      "name": "addkeystoagent",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "yes"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "hostname",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "wiki.orchard.example"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "serveraliveinterval",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "60"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "user",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "sam"
+      ],
+      "uncertain": false
+     }
+    ]
+   }
+  ],
+  "sections": [
+   {
+    "name": "Host *",
+    "kind": "changed",
+    "changes": [
+     {
+      "name": "addkeystoagent",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "yes"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "serveraliveinterval",
+      "kind": "changed",
+      "before": [
+       "120"
+      ],
+      "after": [
+       "60"
+      ],
+      "uncertain": false
+     }
+    ]
+   },
+   {
+    "name": "Host *.lab.orchard.example",
+    "kind": "added",
+    "changes": [
+     {
+      "name": "proxyjump",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "gateway"
+      ],
+      "uncertain": false
+     },
+     {
+      "name": "user",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "student"
+      ],
+      "uncertain": false
+     }
+    ]
+   },
+   {
+    "name": "Match host *.orchard.example exec test -f ~/.at-the-office",
+    "kind": "added",
+    "changes": [
+     {
+      "name": "proxyjump",
+      "kind": "added",
+      "before": [],
+      "after": [
+       "none"
+      ],
+      "uncertain": false
+     }
+    ]
+   }
+  ],
+  "unchanged": 0,
+  "incomplete": false
+ }
+}
