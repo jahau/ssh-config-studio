@@ -5,7 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-First version, planned as 0.1.0.
+## [0.1.0] - 2026-12-30
+
+First version.
 
 - Settings of each host with the file and line they come from, including ignored values
 - Include lines, `Host` patterns, and `Match` with `all`, `host` and `originalhost`
