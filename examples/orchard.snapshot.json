@@ -1,0 +1,433 @@
+{
+  "format": "ssh-config-studio/snapshot",
+  "version": 1,
+  "incomplete": false,
+  "hosts": [
+    {
+      "name": "backup",
+      "settings": [
+        {
+          "name": "addkeystoagent",
+          "values": [
+            "yes"
+          ]
+        },
+        {
+          "name": "hostname",
+          "values": [
+            "backup.orchard.example"
+          ]
+        },
+        {
+          "name": "proxycommand",
+          "values": [
+            "/usr/local/bin/tunnel --token example-only %h %p"
+          ]
+        },
+        {
+          "name": "serveraliveinterval",
+          "values": [
+            "30"
+          ]
+        },
+        {
+          "name": "user",
+          "values": [
+            "sam"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "blue",
+      "settings": [
+        {
+          "name": "addkeystoagent",
+          "values": [
+            "yes"
+          ]
+        },
+        {
+          "name": "hostname",
+          "values": [
+            "198.51.100.11"
+          ]
+        },
+        {
+          "name": "proxyjump",
+          "values": [
+            "green"
+          ]
+        },
+        {
+          "name": "serveraliveinterval",
+          "values": [
+            "60"
+          ]
+        },
+        {
+          "name": "user",
+          "values": [
+            "sam"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "database",
+      "settings": [
+        {
+          "name": "addkeystoagent",
+          "values": [
+            "yes"
+          ]
+        },
+        {
+          "name": "hostname",
+          "values": [
+            "db.internal.orchard.example"
+          ]
+        },
+        {
+          "name": "identityfile",
+          "values": [
+            "~/.ssh/old keys/database_rsa"
+          ]
+        },
+        {
+          "name": "proxyjump",
+          "values": [
+            "ops@gateway:2222,shop"
+          ]
+        },
+        {
+          "name": "serveraliveinterval",
+          "values": [
+            "60"
+          ]
+        },
+        {
+          "name": "user",
+          "values": [
+            "sam"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "field-station",
+      "settings": [
+        {
+          "name": "addkeystoagent",
+          "values": [
+            "yes"
+          ]
+        },
+        {
+          "name": "hostname",
+          "values": [
+            "203.0.113.70"
+          ]
+        },
+        {
+          "name": "identityfile",
+          "values": [
+            "~/.ssh/field_ed25519"
+          ]
+        },
+        {
+          "name": "proxyjump",
+          "values": [
+            "relay"
+          ]
+        },
+        {
+          "name": "serveraliveinterval",
+          "values": [
+            "60"
+          ]
+        },
+        {
+          "name": "user",
+          "values": [
+            "sam"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gateway",
+      "settings": [
+        {
+          "name": "addkeystoagent",
+          "values": [
+            "yes"
+          ]
+        },
+        {
+          "name": "hostname",
+          "values": [
+            "gateway.orchard.example"
+          ]
+        },
+        {
+          "name": "identityfile",
+          "values": [
+            "~/.ssh/gateway_ed25519"
+          ]
+        },
+        {
+          "name": "port",
+          "values": [
+            "2222"
+          ]
+        },
+        {
+          "name": "proxyjump",
+          "values": [],
+          "uncertain": true
+        },
+        {
+          "name": "serveraliveinterval",
+          "values": [
+            "60"
+          ]
+        },
+        {
+          "name": "user",
+          "values": [
+            "ops"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "green",
+      "settings": [
+        {
+          "name": "addkeystoagent",
+          "values": [
+            "yes"
+          ]
+        },
+        {
+          "name": "hostname",
+          "values": [
+            "198.51.100.12"
+          ]
+        },
+        {
+          "name": "proxyjump",
+          "values": [
+            "blue"
+          ]
+        },
+        {
+          "name": "serveraliveinterval",
+          "values": [
+            "60"
+          ]
+        },
+        {
+          "name": "user",
+          "values": [
+            "sam"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "printer",
+      "settings": [
+        {
+          "name": "addkeystoagent",
+          "values": [
+            "yes"
+          ]
+        },
+        {
+          "name": "hostname",
+          "values": [
+            "203.0.113.9"
+          ]
+        },
+        {
+          "name": "port",
+          "values": [
+            "22"
+          ]
+        },
+        {
+          "name": "serveraliveinterval",
+          "values": [
+            "60"
+          ]
+        },
+        {
+          "name": "user",
+          "values": [
+            "print"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "relay",
+      "settings": [
+        {
+          "name": "addkeystoagent",
+          "values": [
+            "yes"
+          ]
+        },
+        {
+          "name": "hostname",
+          "values": [
+            "relay.orchard.example"
+          ]
+        },
+        {
+          "name": "proxyjump",
+          "values": [
+            "gateway"
+          ]
+        },
+        {
+          "name": "serveraliveinterval",
+          "values": [
+            "60"
+          ]
+        },
+        {
+          "name": "user",
+          "values": [
+            "ops"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shop",
+      "settings": [
+        {
+          "name": "addkeystoagent",
+          "values": [
+            "yes"
+          ]
+        },
+        {
+          "name": "hostname",
+          "values": [
+            "192.0.2.20"
+          ]
+        },
+        {
+          "name": "identityfile",
+          "values": [
+            "~/.ssh/shop_ed25519"
+          ]
+        },
+        {
+          "name": "proxyjump",
+          "values": [
+            "gateway"
+          ]
+        },
+        {
+          "name": "serveraliveinterval",
+          "values": [
+            "60"
+          ]
+        },
+        {
+          "name": "user",
+          "values": [
+            "deploy"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wiki",
+      "settings": [
+        {
+          "name": "addkeystoagent",
+          "values": [
+            "yes"
+          ]
+        },
+        {
+          "name": "hostname",
+          "values": [
+            "wiki.orchard.example"
+          ]
+        },
+        {
+          "name": "serveraliveinterval",
+          "values": [
+            "60"
+          ]
+        },
+        {
+          "name": "user",
+          "values": [
+            "sam"
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "name": "Host *",
+      "settings": [
+        {
+          "name": "addkeystoagent",
+          "values": [
+            "yes"
+          ]
+        },
+        {
+          "name": "serveraliveinterval",
+          "values": [
+            "60"
+          ]
+        },
+        {
+          "name": "user",
+          "values": [
+            "sam"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Host *.lab.orchard.example",
+      "settings": [
+        {
+          "name": "proxyjump",
+          "values": [
+            "gateway"
+          ]
+        },
+        {
+          "name": "user",
+          "values": [
+            "student"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Match host *.orchard.example exec test -f ~/.at-the-office",
+      "settings": [
+        {
+          "name": "proxyjump",
+          "values": [
+            "none"
+          ]
+        }
+      ]
+    }
+  ]
+}

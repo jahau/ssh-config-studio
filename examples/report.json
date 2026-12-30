@@ -1,0 +1,261 @@
+{
+  "format": "ssh-config-studio/report",
+  "version": 1,
+  "tool": "SSH Config Studio 0.1.0",
+  "included": {
+    "names": false,
+    "addresses": false,
+    "paths": false
+  },
+  "incomplete": false,
+  "files": [
+    {
+      "name": "file-1",
+      "lines": 51
+    },
+    {
+      "name": "file-2",
+      "lines": 9
+    },
+    {
+      "name": "file-3",
+      "lines": 9
+    }
+  ],
+  "hosts": [
+    {
+      "name": "host-1",
+      "address": "address-1",
+      "user": "user-1",
+      "port": "22",
+      "route": [],
+      "identity": [],
+      "otherSettings": [
+        "ServerAliveInterval",
+        "AddKeysToAgent"
+      ],
+      "uncertain": false
+    },
+    {
+      "name": "host-2",
+      "address": "address-2",
+      "user": "user-2",
+      "port": "22",
+      "route": [
+        "host-4"
+      ],
+      "identity": [],
+      "otherSettings": [
+        "ServerAliveInterval",
+        "AddKeysToAgent"
+      ],
+      "uncertain": false
+    },
+    {
+      "name": "host-3",
+      "address": "address-3",
+      "user": "user-3",
+      "port": "22",
+      "route": [
+        "host-4",
+        "host-2"
+      ],
+      "identity": [
+        {
+          "path": "path-1",
+          "status": "missing"
+        }
+      ],
+      "otherSettings": [
+        "ServerAliveInterval",
+        "AddKeysToAgent"
+      ],
+      "uncertain": false
+    },
+    {
+      "name": "host-4",
+      "address": "address-4",
+      "user": "user-2",
+      "port": "2222",
+      "route": [],
+      "identity": [
+        {
+          "path": "path-2",
+          "status": "present"
+        }
+      ],
+      "otherSettings": [
+        "ServerAliveInterval",
+        "AddKeysToAgent"
+      ],
+      "uncertain": true
+    },
+    {
+      "name": "host-5",
+      "address": "address-5",
+      "user": "user-4",
+      "port": "22",
+      "route": [
+        "host-4"
+      ],
+      "identity": [
+        {
+          "path": "path-3",
+          "status": "too-open"
+        }
+      ],
+      "otherSettings": [
+        "ServerAliveInterval",
+        "AddKeysToAgent"
+      ],
+      "uncertain": false
+    },
+    {
+      "name": "host-6",
+      "address": "address-6",
+      "user": "user-3",
+      "port": "22",
+      "route": [
+        "host-4",
+        "host-5"
+      ],
+      "identity": [
+        {
+          "path": "path-4",
+          "status": "missing"
+        }
+      ],
+      "otherSettings": [
+        "ServerAliveInterval",
+        "AddKeysToAgent"
+      ],
+      "uncertain": false
+    },
+    {
+      "name": "host-7",
+      "address": "address-7",
+      "user": "user-3",
+      "port": "22",
+      "route": [],
+      "identity": [],
+      "otherSettings": [
+        "ProxyCommand",
+        "ServerAliveInterval",
+        "AddKeysToAgent"
+      ],
+      "uncertain": false
+    },
+    {
+      "name": "host-8",
+      "address": "address-8",
+      "user": "user-3",
+      "port": "22",
+      "route": [
+        "host-8",
+        "host-9"
+      ],
+      "routeProblem": "loop",
+      "identity": [],
+      "otherSettings": [
+        "ServerAliveInterval",
+        "AddKeysToAgent"
+      ],
+      "uncertain": false
+    },
+    {
+      "name": "host-9",
+      "address": "address-9",
+      "user": "user-3",
+      "port": "22",
+      "route": [
+        "host-9",
+        "host-8"
+      ],
+      "routeProblem": "loop",
+      "identity": [],
+      "otherSettings": [
+        "ServerAliveInterval",
+        "AddKeysToAgent"
+      ],
+      "uncertain": false
+    },
+    {
+      "name": "host-10",
+      "address": "address-10",
+      "user": "user-3",
+      "port": "22",
+      "route": [],
+      "identity": [],
+      "otherSettings": [
+        "ServerAliveInterval",
+        "AddKeysToAgent"
+      ],
+      "uncertain": false
+    }
+  ],
+  "findings": [
+    {
+      "severity": "error",
+      "code": "identity-permissions",
+      "file": "file-1",
+      "line": 15,
+      "message": "IdentityFile “path-3”: other users have access to the file, so OpenSSH does not use the key."
+    },
+    {
+      "severity": "error",
+      "code": "proxyjump-loop",
+      "file": "file-1",
+      "line": 30,
+      "message": "ProxyJump loop: host-8 → host-9 → host-8. ssh cannot connect to these hosts."
+    },
+    {
+      "severity": "error",
+      "code": "include-recursive",
+      "file": "file-2",
+      "line": 9,
+      "message": "“file-1” is already being read, so this Include is recursive. It was skipped. OpenSSH stops with an error after 16 levels."
+    },
+    {
+      "severity": "warning",
+      "code": "identity-missing",
+      "file": "file-1",
+      "line": 20,
+      "message": "IdentityFile “path-4”: the file does not exist."
+    },
+    {
+      "severity": "warning",
+      "code": "shadowed-setting",
+      "file": "file-1",
+      "line": 51,
+      "message": "User for “host-10” has no effect: a more general section sets it earlier, on line 44. Move general sections to the end."
+    },
+    {
+      "severity": "warning",
+      "code": "duplicate-setting",
+      "file": "file-2",
+      "line": 6,
+      "message": "Port is set twice in this section with different values. The first one is used, on line 5."
+    },
+    {
+      "severity": "warning",
+      "code": "identity-missing",
+      "file": "file-3",
+      "line": 9,
+      "message": "IdentityFile “path-1”: the file does not exist."
+    },
+    {
+      "severity": "notice",
+      "code": "command-not-run",
+      "file": "file-1",
+      "line": 24,
+      "message": "ProxyCommand was not run. The way it connects is not part of the jump graph."
+    },
+    {
+      "severity": "notice",
+      "code": "match-unevaluated",
+      "file": "file-1",
+      "line": 36,
+      "message": "This Match line uses exec, which this application does not evaluate. Settings in the section are listed as possible, not as effective. The exec command was not run."
+    }
+  ]
+}
