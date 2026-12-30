@@ -44,32 +44,33 @@ func put(t *testing.T, path, data string) {
 	}
 }
 
-// tree returns the contents and times of all files below dir.
-func tree(t *testing.T, dir string) string {
+// tree returns the contents and times of everything below dir, by path.
+func tree(t *testing.T, dir string) map[string]string {
 	t.Helper()
-	var b strings.Builder
+	all := map[string]string{}
 	err := filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
-		info, err := d.Info()
+		// Not d.Info(): on Windows it comes from the listing of the folder, whose times can lag behind.
+		info, err := os.Lstat(p)
 		if err != nil {
 			return err
 		}
-		b.WriteString(p + " " + info.Mode().String() + " " + info.ModTime().String())
+		all[p] = info.Mode().String() + " " + info.ModTime().String()
 		if !d.IsDir() {
 			data, err := os.ReadFile(p)
 			if err != nil {
 				return err
 			}
-			b.Write(data)
+			all[p] += " " + string(data)
 		}
 		return nil
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	return b.String()
+	return all
 }
 
 func TestRealFiles(t *testing.T) {
@@ -101,8 +102,14 @@ func TestRealFiles(t *testing.T) {
 	if _, err := a.PreviewReport(report.Options{}, "markdown"); err != nil {
 		t.Error(err)
 	}
-	if after := tree(t, dir); after != before {
-		t.Error("looking at a configuration changed something")
+	after := tree(t, dir)
+	for p, was := range before {
+		if after[p] != was {
+			t.Errorf("looking at a configuration changed %s\nfrom %q\nto   %q", p, was, after[p])
+		}
+	}
+	if len(after) != len(before) {
+		t.Errorf("looking at a configuration left %d files and folders, there were %d", len(after), len(before))
 	}
 }
 
