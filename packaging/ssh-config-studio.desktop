@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SSH Config Studio
+Comment=Inspect OpenSSH client configurations locally
+Exec=ssh-config-studio %f
+Icon=ssh-config-studio
+Terminal=false
+Categories=Development;Network;
